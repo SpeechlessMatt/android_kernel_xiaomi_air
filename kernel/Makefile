@@ -148,7 +148,8 @@ $(obj)/config_data.gz: $(obj)/config_data FORCE
 filechk_cat = cat $<
 
 define filechk_config_fix
-	cat $< | sed 's/^CONFIG_SYSVIPC=y$$/CONFIG_SYSVIPC=n/'
+	sed -e 's/^CONFIG_SYSVIPC=y$$/CONFIG_SYSVIPC=n/' \
+	    -e 's/^CONFIG_IP6_NF_NAT=y$$/CONFIG_IP6_NF_NAT=n/' $<
 endef
 
 $(obj)/config_data: $(KCONFIG_CONFIG) FORCE
